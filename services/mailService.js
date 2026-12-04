@@ -512,12 +512,13 @@ export async function sendInterviewAssignmentCancelledEmail(application, intervi
   })
 }
 
-export async function sendInterviewRoundEmail({ name, email, role, date, time, mode, details, meetingLink, address, mapsLink, instructions }) {
+export async function sendInterviewRoundEmail({ name, email, role, date, time, endTime, mode, details, meetingLink, address, mapsLink, instructions }) {
   if (!process.env.RESEND_API_KEY) throw new Error('Email service is not configured (RESEND_API_KEY is missing).')
   const cleanName = escapeHtml(name)
   const cleanRole = escapeHtml(role)
   const dateLabel = new Date(`${date}T00:00:00+05:30`).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', dateStyle: 'full' })
-  const timeLabel = new Date(`2000-01-01T${time}:00+05:30`).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' })
+  const formatTime = value => new Date(`2000-01-01T${value}:00+05:30`).toLocaleTimeString('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit' })
+  const timeLabel = endTime ? `${formatTime(time)} – ${formatTime(endTime)}` : formatTime(time)
   const cleanMode = mode === 'online' ? 'Online' : 'Offline (In-person)'
   const detailRows = [
     ['Role', cleanRole], ['Date', escapeHtml(dateLabel)], ['Reporting Time', `${escapeHtml(timeLabel)} IST`], ['Mode', cleanMode],
