@@ -26,7 +26,7 @@ router.post('/send-interview-round-email', adminAuth, async (req, res) => {
   const mapsLink = String(req.body.mapsLink || '').trim()
   const instructions = String(req.body.instructions || '').trim()
   if (!Array.isArray(candidates) || !candidates.length || candidates.length > 100 || candidates.some(candidate => !candidate || !String(candidate.name || '').trim() || String(candidate.name).length > 120 || !/^\S+@\S+\.\S+$/.test(String(candidate.email || '').trim()) || String(candidate.email).length > 160) || !role || role.length > 120 || !/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time) || !/^\d{2}:\d{2}$/.test(endTime) || endTime <= time || !['online', 'in-person'].includes(mode) || details.length > 2000 || meetingLink.length > 500 || address.length > 1000 || mapsLink.length > 500 || instructions.length > 5000 || (mode === 'online' && !/^https:\/\//i.test(meetingLink)) || (mode === 'in-person' && (!address || !/^https:\/\//i.test(mapsLink)))) {
-    return res.status(400).json({ error: 'Check the recipient list and complete the role, date, reporting time range (end after start), and interview details.' })
+    return res.status(400).json({ error: 'Check the recipient list and complete the role, date, interview duration (end after start), and interview details.' })
   }
   try {
     const results = []

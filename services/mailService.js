@@ -521,7 +521,7 @@ export async function sendInterviewRoundEmail({ name, email, role, date, time, e
   const timeLabel = endTime ? `${formatTime(time)} – ${formatTime(endTime)}` : formatTime(time)
   const cleanMode = mode === 'online' ? 'Online' : 'Offline (In-person)'
   const detailRows = [
-    ['Role', cleanRole], ['Date', escapeHtml(dateLabel)], ['Reporting Time', `${escapeHtml(timeLabel)} IST`], ['Mode', cleanMode],
+    ['Role', cleanRole], ['Date', escapeHtml(dateLabel)], ['Interview Duration', `${escapeHtml(timeLabel)} IST`], ['Mode', cleanMode],
     ...(mode === 'online' ? [['Meeting Link', `<a href="${escapeHtml(meetingLink)}" style="color:${brand.orange};word-break:break-word;">Join online interview</a>`]] : [
       ['Venue', `<a href="${escapeHtml(mapsLink)}" style="color:${brand.orange};word-break:break-word;">View Google Maps Location</a>`],
       ['Office Address', escapeHtml(address).replace(/\n/g, '<br/>')],
